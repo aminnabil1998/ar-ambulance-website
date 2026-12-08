@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+
+  <title>AR Ambulance | Private Ambulance Services</title>
+  <meta name="description" content="AR Ambulance provides patient transfer, hospital transfer, event standby and medical standby services.">
+
+  <style>
+    :root {
+      --red: #ed1c24;
+      --black: #111111;
+      --white: #ffffff;
+      --grey: #f4f4f4;
+      --text: #555555;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--black);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* HEADER */
+
+    header {
+      background: var(--black);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      color: var(--red);
+      font-size: 32px;
+      font-weight: 900;
+      border: 2px solid white;
+      padding: 0 9px;
+      line-height: 1.3;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .brand-name span {
+      color: var(--red);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--red);
+    }
+
+    .nav-cta {
+      background: var(--red);
+      padding: 11px 17px;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    /* HERO */
+
+    .hero {
+      background:
+        linear-gradient(90deg, #111111 0%, #111111e8 55%, #11111170 100%),
+        linear-gradient(135deg, #343434, #111111);
+      color: white;
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 670px;
+      padding: 85px 0;
+    }
+
+    .eyebrow {
+      color: var(--red);
+      font-weight: 800;
+      letter-spacing: 3px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 65px);
+      line-height: 1.1;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: var(--red);
+    }
+
+    .hero p {
+      color: #d0d0d0;
+      font-size: 17px;
+      max-width: 550px;
+      margin-bottom: 32px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 14px 23px;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .button-red {
+      background: var(--red);
+      color: white;
+    }
+
+    .button-red:hover {
+      background: #c9141b;
+    }
+
+    .button-outline {
+      border: 1px solid white;
+      margin-left: 10px;
+    }
+
+    /* SERVICES */
+
+    .section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 45px;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 10px;
+    }
+
+    .section-heading h2 {
+      font-size: 35px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      color: var(--text);
+    }
+
+    .services {
+      background: var(--grey);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: white;
+      padding: 30px 23px;
+      border-radius: 8px;
+      border-bottom: 4px solid transparent;
+      box-shadow: 0 5px 20px #00000008;
+      transition: 0.25s;
+    }
+
+    .service-card:hover {
+      border-color: var(--red);
+      transform: translateY(-5px);
+    }
+
+    .service-icon {
+      font-size: 35px;
+      margin-bottom: 18px;
+    }
+
+    .service-card h3 {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .about-visual {
+      background: var(--black);
+      min-height: 330px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      color: white;
+      text-align: center;
+      border-left: 8px solid var(--red);
+    }
+
+    .about-visual strong {
+      font-size: 65px;
+      color: var(--red);
+      display: block;
+    }
+
+    .about-copy h2 {
+      font-size: 35px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .about-copy p {
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      background: var(--black);
+      color: white;
+      text-align: center;
+    }
+
+    .contact p {
+      color: #cccccc;
+      margin: 15px auto 28px;
+      max-width: 600px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #080808;
+      color: #aaaaaa;
+      padding: 25px 0;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 850px) {
+      .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        padding: 16px 0;
+      }
+
+      .nav-links {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 12px;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .hero {
+        min-height: 460px;
+      }
+
+      .hero-content {
+        padding: 65px 0;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .button {
+        padding: 12px 15px;
+        font-size: 13px;
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .section-heading h2,
+      .about-copy h2 {
+        font-size: 29px;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .button-outline {
+        margin-left: 4px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav class="container">
+
+      <a href="#home" class="brand">
+        <div class="brand-mark">AR</div>
+        <div class="brand-name">
+          AR <span>AMBULANCE</span>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <a href="#contact" class="nav-cta">Get In Touch</a>
+
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+
+          <div class="eyebrow">
+            AR AMBULANCE SERVICES
+          </div>
+
+          <h1>
+            Professional Care.<br>
+            <span>Reliable Transport.</span>
+          </h1>
+
+          <p>
+            Providing patient transfer, hospital transfer,
+            event standby and medical standby services.
+            Contact AR Ambulance to discuss your requirements.
+          </p>
+
+          <a href="#services" class="button button-red">
+            Explore Our Services
+          </a>
+
+          <a href="#contact" class="button button-outline">
+            Contact Us
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">WHAT WE OFFER</div>
+          <h2>Our Services</h2>
+          <p>
+            Ambulance and medical standby services
+            tailored to your transportation and event needs.
+          </p>
+        </div>
+
+        <div class="service-grid">
+
+          <div class="service-card">
+            <div class="service-icon">🚑</div>
+            <h3>Patient Transfer</h3>
+            <p>
+              Ambulance transportation for patients
+              requiring assistance with their journey.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">🏥</div>
+            <h3>Hospital Transfer</h3>
+            <p>
+              Transportation support for transfers
+              between hospitals and healthcare facilities.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">📍</div>
+            <h3>Event Standby</h3>
+            <p>
+              Ambulance standby arrangements
+              for events and organised activities.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">🩺</div>
+            <h3>Medical Standby</h3>
+            <p>
+              Medical standby arrangements
+              according to event and client requirements.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+
+        <div class="about-grid">
+
+          <div class="about-visual">
+            <div>
+              <strong>AR</strong>
+              <h2>AR AMBULANCE</h2>
+              <p>Private Ambulance Services</p>
+            </div>
+          </div>
+
+          <div class="about-copy">
+            <div class="eyebrow">ABOUT AR AMBULANCE</div>
+
+            <h2>Supporting Your Medical Transportation Needs</h2>
+
+            <p>
+              AR Ambulance provides private ambulance
+              services for patient transportation,
+              hospital transfers and medical standby arrangements.
+            </p>
+
+            <p>
+              We aim to provide a professional and
+              organised service based on each client's needs.
+            </p>
+
+            <a href="#contact" class="button button-red">
+              Contact Our Team
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container">
+
+        <div class="eyebrow">GET IN TOUCH</div>
+
+        <h2>Need Ambulance Services?</h2>
+
+        <p>
+          Contact AR Ambulance to discuss patient transfer,
+          hospital transfer, event standby or medical standby
+          requirements.
+        </p>
+
+        <a href="mailto:" class="button button-red"
+           onclick="return false;">
+          Contact Details Coming Soon
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>AR AMBULANCE</strong>
+      <p>© 2026 AR Ambulance. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
